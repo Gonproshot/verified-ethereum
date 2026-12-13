@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM ClaimDesc denotation is exact: ring, column and OOD descriptions denote the verifier stack claims",
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, with no hypotheses: (1) ClaimDesc.ring layout target point f g denotes ringSwitchClaim layout target (fun rPrime => ringWeight point rPrime (ringCoefficients f g)), pointwise the q_keccak placement's eqAbove weight times the ring weight of the low variableCount coordinates, with claimed value target; (2) ClaimDesc.column layout c denotes the eqEval weight at c's placement stackPoint, value c.value; (3) ClaimDesc.ood z value denotes eqEval z, value value; (4) RingOut.claim r layout denotes ringSwitchClaim layout r.target with weight ringWeight r.point · (ringCoefficients r.f r.g), value r.target. This is the prover-description to verifier-StackClaim interface the stacked WHIR opening consumes.",
+  "novelty": "GitHub code search in MuncleUscles/verified-ethereum on 2026-12-14 returned 0 hits each for ClaimDesc, RingOut and ClaimDesc.denote, and open-PR search returned none for those terms. The closest credited result, leanvm-ring-switch-complete, proves the ring claim holds of the committed q_keccak block and mentions the denotation in passing; it does not state the denotation contract for all three constructors or for RingOut.claim. This contribution formalizes that exact interface: every description's weight function pointwise and claimed value, with no hypotheses.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Whir.lean",
+      "relationship": "Pinned definitions of RingOut, ClaimDesc, ClaimDesc.denote and RingOut.claim. The artifact proves the exact denotation of each constructor and of the ring-switching output claim over these definitions."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Lib.lean",
+      "relationship": "Pinned definition of ringSwitchClaim, the verifier stack claim the ring description denotes, with q_keccak's placement eqAbove weight."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/tree/research/research/submissions/leanvm-ring-switch-complete.json",
+      "relationship": "Credited completeness of ring switching on the stack. It assumes/mentions the ring denotation while proving the claim holds; it does not state the three-constructor denotation contract or RingOut.claim. Context only, not a formal dependency."
+    }
+  ],
+  "research_direction": "Exact prover-to-verifier claim interfaces for leanVM ring switching and the stacked WHIR opening.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "On 2026-12-14, GitHub code search in MuncleUscles/verified-ethereum for ClaimDesc, RingOut and ClaimDesc.denote each returned 0 hits; open-PR search for the same terms returned none; no submission slug mentions claimdesc. Pinned upstream defines ClaimDesc.denote and RingOut.claim in formal/Statement/Prover/Whir.lean. Search limits: code search indexes the default branch and merged research artifacts were also grepped locally (ClaimDesc.denote absent, RingOut.claim absent).",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission and supplies ClaimDesc, ClaimDesc.denote, RingOut and RingOut.claim in formal/Statement/Prover/Whir.lean.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Whir.lean",
+        "relationship": "The theorem uses the pinned ClaimDesc.denote and RingOut.claim definitions directly and formalizes their exact denotations as verifier stack claims.",
+        "title": "Pinned leanVM prover claim descriptions and their denotation"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-claimdesc-denote-exact.json",
+    "reproduce": "Use pnp tools pinned at 4990e5ece1aba32062c71b1264b27c75ac70ccbf: pnp check research/submissions/leanvm-claimdesc-denote-exact.json, then hosted pnp preflight PR_NUMBER --wait for the isolated six-checker verification before signing."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x20C6814e3107e4Bafe15d392c0db059929A0b1e2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Candidate search, proof, submission record and assembly by Muse Spark (Meta AI) in the Muse harness, for user ha; free/testnet only."
+  },
+  "limitations": "Interface identity only: proves what each claim description denotes, not that the denoted claims hold of any committed stack, nor WHIR opening soundness or completeness. The denotations are definitional, so the value is the exact packaged contract for downstream opening proofs."
+}
