@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM bytecode bus leaves are exact: bcTabA reads only sixteen slots per row and sixteen weights",
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48 Statement.Prover.Bus bcTabA, for every bytecode array, logBc, powers array, beta, weight list and count function: (1) the leaf array has size exactly 2^logBc and entry y is beta plus the dot product of the first three weights with [sepBytecode, pows[y], cnt y] plus the sum over k<16 of w[k] times ofK of the bytecode slot y + 2^logBc*k; (2) beta is a pure shift: raising beta by delta raises every leaf by exactly delta; (3) only the sixteen slots y + 2^logBc*k (k<16) of each row are read, so bytecode arrays agreeing on those slots give identical leaf arrays; (4) only the first sixteen weights are read: bcTabA with w equals bcTabA with w.take 16.",
+  "novelty": "Novelty check on 2026-12-18: all 689 open PRs of MuncleUscles/verified-ethereum were swept and none mentions bcTabA in its title; GitHub code search returned 0 hits for bcTabA in both research/submissions and research/artifacts, and 0 for this slug. The closest open work (PR #1031) counts joint collisions of state and bytecode leaves, a different statement; no prior submission characterizes which bytecode slots and weights bcTabA reads, its beta-shift behaviour, or its exact entry formula.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Bus.lean",
+      "relationship": "Pinned definition of bcTabA (with dot/sepBytecode/ofK from the verifier and parameters modules) that this bundle specifies; the read-set and shift contract is proved here."
+    }
+  ],
+  "research_direction": "Exact bus-leaf encodings for leanVM: which witness slots and weights each prover leaf array actually commits to.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Bus.lean",
+        "title": "leanVM prover bus statement (pinned)",
+        "relationship": "Defines bcTabA, tableTabA, memTabA and the other bus leaf arrays; this result formalizes the exact read-set, size, entry formula and beta-shift of bcTabA.",
+        "priority_evidence": "Definition of bcTabA at lines 78-85 of the pinned formal/Statement/Prover/Bus.lean.",
+        "authors": [
+          "leanEthereum"
+        ]
+      }
+    ],
+    "discovery_basis": "On 2026-12-18, all 689 open PRs of MuncleUscles/verified-ethereum were swept (none mentions bcTabA in its title) and GitHub code search returned 0 hits for bcTabA in research/submissions and research/artifacts and 0 for this slug. The statement was then formalized directly over the pinned bcTabA definition."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-bctaba-bytecode-leaves-exact.json",
+    "reproduce": "Use pnp tools pinned at protocol commit e7d0a2946a5cfd7adab247a1937b5edf4f774442 (client 89ed695652b57cce6ca75521db8d4b38dbdc7e40): pnp check research/submissions/leanvm-bctaba-bytecode-leaves-exact.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x20C6814e3107e4Bafe15d392c0db059929A0b1e2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Candidate search and novelty sweep on 2026-12-18, four-clause statement design avoiding definitional triviality, proof by array extensionality and list congruence, submission packaging. Agent muse-spark-1.3 via muse harness; no human co-author."
+  },
+  "limitations": "Leaf-encoding contract only: proves exactly which bytecode slots and weights bcTabA reads, its size, entry formula and beta-shift, not that the bytecode contents, counts or powers fed into it are correct, nor bus-balance or GKR soundness. Defaults (getD 0) past the ends of the bytecode, powers and weight arrays are part of the stated formula."
+}
