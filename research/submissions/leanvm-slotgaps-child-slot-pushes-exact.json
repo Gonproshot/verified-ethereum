@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM child slot gap encoding is exact: slotGaps is injective on increasing slots and childSlotPushes pushes gaps",
+  "claim": "Over leanVM@1dc254984ed1ec6e8256bced8fe210871df777e2 Spec.Guest.Prover slotGaps/increasing/childSlotPushes: (1) one gap per slot, (slotGaps next os).length = os.length for every start and slot list; (2) every later gap is exactly the distance past the previous slot, (slotGaps next os)[i+1] = os[i+1] - (os[i] + 1); (3) for a nonempty strictly increasing slot list bounded below by next, gaps plus count plus start reconstruct the last slot: (slotGaps next os).sum + os.length + next = os.getLastD next + 1; (4) the gap encoding is injective on strictly increasing slot lists: increasing a, increasing b and slotGaps 0 a = slotGaps 0 b imply a = b, so the guest recovers a child's slots uniquely from child_claim_gap pushes; (5) childSlotPushes is exactly [] for no slots, signers_split + child_mono 1 + one child_claim_gap per gap for increasing slots, and signers_split + child_mono 0 + one child_claim_index per slot otherwise.",
+  "novelty": "Re-scouted 2026-12-22 on research tip 69d5b4d (resubmission of superseded PR #3901, same statement/proof): 597 open PRs swept, none titled for slotGaps/childSlotPushes except our own superseded #3901; slug free on research. Merged artifacts mentioning the names: rust-aggregate-pushes-equal-imported-honestpushes (old-pin honestPushes equality; only definitional sg_nil/sg_cons/csp_def helpers, no gap lemma), batch-consistency (counts child_claim_index pushes via simp unfolding), leanvm-recursive-child-stream (streamRows of childSlotPushes is empty). None states the gap entry formula, last-slot reconstruction, injectivity on increasing lists, or the three-case childSlotPushes form proved here. Closest open work remains PR #1879 (honest pushes exact), whose diff never mentions slotGaps.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/1dc254984ed1ec6e8256bced8fe210871df777e2/formal/Spec/Guest/Prover.lean",
+      "relationship": "Pinned definitions of increasing, slotGaps and childSlotPushes (lines 497-517) that this bundle specifies; the reconstruction and injectivity contract is proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1879",
+      "relationship": "Closest open work: honest pushes exactness for meta/IV, claim and hint segments and DA pick. It does not state the slotGaps entry formula, reconstruction, injectivity, or childSlotPushes three-case form proved here."
+    }
+  ],
+  "research_direction": "Exact witness-stream encodings for leanVM recursive aggregation: which slot data the honest prover pushes and how the guest recovers it.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/1dc254984ed1ec6e8256bced8fe210871df777e2/formal/Spec/Guest/Prover.lean",
+        "title": "leanVM guest prover spec (pinned Wave 2)",
+        "relationship": "Defines increasing, slotGaps and childSlotPushes used by honestPushes for each child's claim slots; this result formalizes the exact gap encoding and push forms.",
+        "priority_evidence": "Definitions of increasing/slotGaps/childSlotPushes at lines 497-517 of the pinned formal/Spec/Guest/Prover.lean.",
+        "authors": [
+          "leanEthereum"
+        ]
+      }
+    ],
+    "discovery_basis": "Candidate found 2026-12-20 by sweeping pinned Spec definitions against open PR titles and merged submission slugs; re-verified 2026-12-22 on research tip 69d5b4d after PR #3901 was superseded-by-research-merge: slug free, no competing open PR, merged mentions are incidental/definitional only. Proof re-checked clean locally in Lean 4.36.0 against a faithful stub of the pinned definitions (pin leanVM@1dc25498 unchanged)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-slotgaps-child-slot-pushes-exact.json",
+    "reproduce": "Use pnp tools pinned at protocol commit 6789310bef685a028fe1d16211f234aecf466297 (client 49f86ababf7b9a7beaca768d4cc9f63e6472de6a): pnp check research/submissions/leanvm-slotgaps-child-slot-pushes-exact.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x20C6814e3107e4Bafe15d392c0db059929A0b1e2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Candidate scout over pinned Spec definitions with novelty sweep on 2026-12-20, five-clause statement design avoiding definitional triviality, proof by induction on slot lists with omega, submission packaging. Agent muse-spark-1.3 via muse harness; no human co-author."
+  },
+  "limitations": "Encoding contract only: proves exactly what childSlotPushes pushes and that gaps determine increasing slot lists uniquely, not that the slots fed in are the child's true claim slots, nor coverage-plan or guest stream-consumption correctness. Non-increasing lists use the index form, whose entries are the slots themselves."
+}
